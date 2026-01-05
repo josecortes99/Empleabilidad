@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Gestor - Empleabilidad</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-briefcase-fill me-2"></i>Empleabilidad - Gestor
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text text-white me-3">
+                    <i class="bi bi-person-circle me-1"></i>Gestor
+                </span>
+                <button class="btn btn-outline-light btn-sm" onclick="auth.logout()">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4" id="gestorTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="vacancies-tab" data-bs-toggle="tab" data-bs-target="#vacancies"
+                    type="button">
+                    <i class="bi bi-list-ul"></i> Vacantes
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications"
+                    type="button">
+                    <i class="bi bi-people"></i> Postulaciones
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="gestorTabsContent">
+            <!-- Vacancies Tab -->
+            <div class="tab-pane fade show active" id="vacancies" role="tabpanel">
+                <div class="row mb-3">
+                    <div class="col">
+                        <h3>Gestión de Vacantes</h3>
+                    </div>
+                    <div class="col-auto">
+                        <button class="btn btn-primary" onclick="openVacancyModal()">
+                            <i class="bi bi-plus-circle"></i> Nueva Vacante
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Empresa</th>
+                                <th>Ubicación</th>
+                                <th>Modalidad</th>
+                                <th>Postulantes</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vacanciesTableBody">
+                            <!-- Vacancies will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Applications Tab -->
+            <div class="tab-pane fade" id="applications" role="tabpanel">
+                <h3 class="mb-3">Lista de Postulaciones</h3>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Candidato</th>
+                                <th>Email</th>
+                                <th>Vacante</th>
+                                <th>Fecha de Postulación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsTableBody">
+                            <!-- Applications will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vacancy Modal -->
+    <div class="modal fade" id="vacancyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Nueva Vacante</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="vacancyForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="title" class="form-label">Título</label>
+                                <input type="text" class="form-control" id="title" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="company" class="form-label">Empresa</label>
+                                <input type="text" class="form-control" id="company" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="description" rows="3" required></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="seniority" class="form-label">Seniority</label>
+                                <select class="form-select" id="seniority" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Junior">Junior</option>
+                                    <option value="Mid-level">Mid-level</option>
+                                    <option value="Senior">Senior</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="location" class="form-label">Ubicación</label>
+                                <select class="form-select" id="location" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Medellín">Medellín</option>
+                                    <option value="Bogotá">Bogotá</option>
+                                    <option value="Barranquilla">Barranquilla</option>
+                                    <option value="Cartagena">Cartagena</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="modality" class="form-label">Modalidad</label>
+                                <select class="form-select" id="modality" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="remote">Remoto</option>
+                                    <option value="hybrid">Híbrido</option>
+                                    <option value="onsite">Presencial</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="salaryRange" class="form-label">Rango Salarial</label>
+                                <input type="text" class="form-control" id="salaryRange"
+                                    placeholder="Ej: 3000000-4000000" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="maxApplicants" class="form-label">Cupo Máximo</label>
+                                <input type="number" class="form-control" id="maxApplicants" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="softSkills" class="form-label">Habilidades Blandas</label>
+                            <input type="text" class="form-control" id="softSkills"
+                                placeholder="Ej: Trabajo en equipo, Comunicación" required>
+                        </div>
+
+                        <input type="hidden" id="vacancyId">
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveVacancy()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/gestor-dashboard.js"></script>
+</body>
+
+</html>

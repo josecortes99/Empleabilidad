@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Coder - Empleabilidad</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-briefcase-fill me-2"></i>Empleabilidad
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text text-white me-3">
+                    <i class="bi bi-person-circle me-1"></i><span id="userName">Coder</span>
+                </span>
+                <button class="btn btn-outline-light btn-sm" onclick="auth.logout()">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Application Stats Alert -->
+        <div id="applicationStats" class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            Has aplicado a <strong id="applicationsCount">0</strong> de 3 vacantes permitidas
+        </div>
+
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="text-gradient">Vacantes Disponibles</h2>
+                <p class="text-muted">Explora las oportunidades laborales y postúlate</p>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-outline-primary" onclick="loadVacancies()">
+                    <i class="bi bi-arrow-clockwise"></i> Actualizar
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <input type="text" id="searchTerm" class="form-control" placeholder="Buscar por título...">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="filterLocation" class="form-select">
+                            <option value="">Todas las ubicaciones</option>
+                            <option value="Medellín">Medellín</option>
+                            <option value="Bogotá">Bogotá</option>
+                            <option value="Barranquilla">Barranquilla</option>
+                            <option value="Cartagena">Cartagena</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="filterModality" class="form-select">
+                            <option value="">Todas las modalidades</option>
+                            <option value="remote">Remoto</option>
+                            <option value="hybrid">Híbrido</option>
+                            <option value="onsite">Presencial</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100" onclick="applyFilters()">
+                            <i class="bi bi-funnel"></i> Filtrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vacancies Grid -->
+        <div id="vacanciesContainer" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <!-- Vacancies will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div class="modal fade" id="applicationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirmar Postulación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Estás seguro de que deseas postularte a esta vacante?</p>
+                    <div id="vacancyDetails"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmApplication()">Postularme</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/coder-dashboard.js"></script>
+</body>
+
+</html>
